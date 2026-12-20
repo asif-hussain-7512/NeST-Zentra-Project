@@ -101,7 +101,7 @@ function createServer(env = process.env) {
   const db = seed();
   const corsOrigin = env.CORS_ORIGIN || "";
   const demoEmail = env.DEMO_EMAIL || "asif@example.com";
-  const demoPassword = env.DEMO_PASSWORD || "zentra123";
+  const demoPassword = env.DEMO_PASSWORD || "UB12AAT1";
 
   const routes = [];
   const route = (method, path, handler) => {

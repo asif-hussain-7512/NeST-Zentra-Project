@@ -73,7 +73,7 @@ Defined in `.env.example`. Copy it to `.env` (never commit `.env`).
 | `PORT` | Backend port inside Docker | `5000` |
 | `FRONTEND_PORT` | Public port of the frontend | `80` |
 | `CORS_ORIGIN` | Only needed if the frontend is served from another origin | empty |
-| `DEMO_EMAIL` / `DEMO_PASSWORD` | Demo login credentials | `asif@example.com` / `zentra123` |
+| `DEMO_EMAIL` / `DEMO_PASSWORD` | Demo login credentials | `asif@example.com` / `UB12AAT1` |
 | `DOCKERHUB_USERNAME` | Used to name images in compose | `zentra` |
 
 ## Run locally

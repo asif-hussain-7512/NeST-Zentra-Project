@@ -14,7 +14,7 @@ docker compose up -d --build
 docker ps
 ```
 
-Open http://localhost and log in with `asif@example.com` and the `DEMO_PASSWORD` from your `.env` (if you did not set one, the default is `zentra123`). Add a task and open the Calendar.
+Open http://localhost and log in with `asif@example.com` and the `DEMO_PASSWORD` from your `.env` (if you did not set one, the default is `UB12AAT1`).
 If port 80 is busy, set `FRONTEND_PORT=8080` in `.env` and use http://localhost:8080.
 Stop with `docker compose down`.
 
