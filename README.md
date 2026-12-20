@@ -117,5 +117,5 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the AWS and secrets setup.
 
 ## Live deployment
 
-- URL: `http://<EC2_PUBLIC_IP>` (replace with your instance address; add `:<port>` if you used a custom port)
+- URL: `http://13.63.227.66/` (replace with your instance address; add `:<port>` if you used a custom port)
 - Only ports 80 (HTTP) and 22 (SSH) are open in the security group.
