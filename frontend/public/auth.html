@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentra Authentication</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    overflow:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#38bdf8;
+    border-radius:50%;
+    top:-150px;
+    left:-150px;
+    filter:blur(120px);
+    opacity:0.3;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#2563eb;
+    border-radius:50%;
+    bottom:-120px;
+    right:-120px;
+    filter:blur(120px);
+    opacity:0.3;
+}
+
+/* Main Container */
+
+.container{
+    position:relative;
+    width:400px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+/* Heading */
+
+.container h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+    font-size:36px;
+}
+
+/* Input Fields */
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:15px;
+}
+
+.input-box input::placeholder{
+    color:#cbd5e1;
+}
+
+/* Remember Me */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.options a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+/* Button */
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#38bdf8;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#0ea5e9;
+    transform:translateY(-3px);
+}
+
+/* Footer Text */
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.footer a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+    .container{
+        width:90%;
+        padding:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Zentra Login</h1>
+
+    <div class="input-box">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-box">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+    </div>
+
+    <div class="options">
+        <label>
+            <input type="checkbox">
+            Remember Me
+        </label>
+
+        <a href="#">Forgot Password?</a>
+    </div>
+
+    <div id="loginError" style="color:#fca5a5;font-size:14px;margin-bottom:12px;min-height:18px;text-align:center;"></div>
+
+    <button class="btn" id="loginBtn" onclick="login()">Login</button>
+
+    <div style="text-align:center;margin-top:14px;font-size:12px;color:#cbd5e1;">Demo login: asif@example.com / zentra123</div>
+
+    <div class="footer">
+        Don’t have an account?
+        <a href="#">Sign Up</a>
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+console.log("Authentication Page Loaded");
+
+async function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const btn = document.getElementById("loginBtn");
+    setText("loginError", "");
+    btn.disabled = true;
+    try {
+        const data = await api("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email: email, password: password })
+        });
+        localStorage.setItem("zentraUser", JSON.stringify(data.user));
+        window.location.href = "dashboard.html";
+    } catch (err) {
+        setText("loginError", err.message);
+        btn.disabled = false;
+    }
+}
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") login();
+});
+</script>
+
+</body>
+</html>

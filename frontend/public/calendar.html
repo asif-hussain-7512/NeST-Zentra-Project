@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentra Calendar</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#333;
+}
+
+/* Header */
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+/* Navigation */
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* Main Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* Calendar Box */
+
+.calendar-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Calendar Header */
+
+.calendar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.calendar-header h1{
+    color:#2563eb;
+}
+
+.calendar-header button{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.calendar-header button:hover{
+    background:#1d4ed8;
+}
+
+/* Calendar Table */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+}
+
+td{
+    border:1px solid #ddd;
+    height:90px;
+    text-align:center;
+    vertical-align:top;
+    padding-top:10px;
+    transition:0.3s;
+    position:relative;
+}
+
+td:hover{
+    background:#dbeafe;
+}
+
+/* Highlight Current Day */
+
+.today{
+    background:#38bdf8;
+    color:white;
+    font-weight:bold;
+}
+
+/* Event Badge */
+
+.event{
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#2563eb;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* Upcoming Events */
+
+.events{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.event-card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.event-card:hover{
+    transform:translateY(-5px);
+}
+
+.event-card h2{
+    color:#2563eb;
+    margin-bottom:12px;
+}
+
+.event-card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* Buttons */
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.buttons button{
+    padding:14px 28px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.buttons button:hover{
+    background:#1d4ed8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .calendar-header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    td{
+        height:70px;
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <div class="logo">Zentra</div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="calendar.html">Calendar</a>
+
+        <a href="tasks.html">Tasks</a>
+
+        <a href="notifications.html">Notifications</a>
+
+        <a href="analytics.html">Analytics</a>
+
+        <a href="settings.html">Settings</a>
+
+    </nav>
+
+</header>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <!-- Calendar -->
+
+    <div class="calendar-box">
+
+        <div class="calendar-header">
+
+            <button onclick="changeMonth(-1)">
+                Previous
+            </button>
+
+            <h1 id="monthTitle"></h1>
+
+            <button onclick="changeMonth(1)">
+                Next
+            </button>
+
+        </div>
+
+        <!-- Calendar Table -->
+
+        <table id="calendarTable"></table>
+
+    </div>
+
+    <!-- Event Cards -->
+
+    <div class="events" id="eventCards"></div>
+
+    <!-- Add Event -->
+
+    <div class="calendar-box" style="margin-top:30px;">
+        <h2 style="color:#2563eb;margin-bottom:15px;">Add Event</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <input id="eventTitle" type="text" placeholder="Event title" style="flex:2;min-width:180px;padding:12px;border:1px solid #ccc;border-radius:10px;">
+            <input id="eventDate" type="date" style="flex:1;min-width:150px;padding:12px;border:1px solid #ccc;border-radius:10px;">
+            <button onclick="addEvent()" style="padding:12px 24px;border:none;border-radius:10px;background:#2563eb;color:white;cursor:pointer;">Add</button>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+
+    <div class="buttons">
+
+        <button onclick="window.location.href='dashboard.html'">
+
+            Back To Dashboard
+
+        </button>
+
+        <button onclick="window.location.href='tasks.html'">
+
+            Go To Tasks
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+console.log("Calendar Page Loaded Successfully");
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const now = new Date();
+let viewYear = now.getFullYear();
+let viewMonth = now.getMonth();
+let events = [];
+
+function pad(n) { return String(n).padStart(2, "0"); }
+function dateKey(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
+
+function renderCalendar() {
+    setText("monthTitle", MONTHS[viewMonth] + " " + viewYear);
+    const table = document.getElementById("calendarTable");
+    table.innerHTML = "";
+    const head = document.createElement("tr");
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function (d) {
+        const th = document.createElement("th");
+        th.textContent = d;
+        head.appendChild(th);
+    });
+    table.appendChild(head);
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const todayKey = dateKey(now.getFullYear(), now.getMonth(), now.getDate());
+    let day = 1;
+    for (let week = 0; week < 6 && day <= daysInMonth; week++) {
+        const tr = document.createElement("tr");
+        for (let col = 0; col < 7; col++) {
+            const td = document.createElement("td");
+            if ((week > 0 || col >= firstDay) && day <= daysInMonth) {
+                const key = dateKey(viewYear, viewMonth, day);
+                td.appendChild(document.createTextNode(day));
+                if (key === todayKey) td.classList.add("today");
+                const dayEvents = events.filter(function (e) { return e.date === key; });
+                if (dayEvents.length) {
+                    const badge = document.createElement("div");
+                    badge.className = "event";
+                    badge.textContent = dayEvents[0].type + (dayEvents.length > 1 ? " +" + (dayEvents.length - 1) : "");
+                    badge.title = dayEvents.map(function (e) { return e.title; }).join(", ");
+                    td.appendChild(badge);
+                }
+                day++;
+            }
+            tr.appendChild(td);
+        }
+        table.appendChild(tr);
+    }
+}
+
+function renderEventCards() {
+    const box = document.getElementById("eventCards");
+    box.innerHTML = "";
+    const todayKey = dateKey(now.getFullYear(), now.getMonth(), now.getDate());
+    const upcoming = events.filter(function (e) { return e.date >= todayKey; }).slice(0, 6);
+    if (!upcoming.length) {
+        box.innerHTML = '<div class="event-card"><h2>No upcoming events</h2><p>Add one below.</p></div>';
+        return;
+    }
+    upcoming.forEach(function (e) {
+        const card = document.createElement("div");
+        card.className = "event-card";
+        const h = document.createElement("h2");
+        h.textContent = e.title;
+        const p = document.createElement("p");
+        p.textContent = e.date + (e.description ? " - " + e.description : "");
+        card.appendChild(h);
+        card.appendChild(p);
+        box.appendChild(card);
+    });
+}
+
+function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+}
+
+async function loadEvents() {
+    try {
+        events = (await api("/events")).events;
+    } catch (err) {
+        alert("Could not load events: " + err.message);
+    }
+    renderCalendar();
+    renderEventCards();
+}
+
+async function addEvent() {
+    const title = document.getElementById("eventTitle").value;
+    const date = document.getElementById("eventDate").value;
+    try {
+        await api("/events", { method: "POST", body: JSON.stringify({ title: title, date: date, type: "Event" }) });
+        document.getElementById("eventTitle").value = "";
+        await loadEvents();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+loadEvents();
+</script>
+
+</body>
+</html>

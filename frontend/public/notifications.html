@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentra Notifications</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#333;
+}
+
+/* Header */
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+/* Navigation */
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* Main Container */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+}
+
+/* Notification Box */
+
+.notification-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.notification-box h1{
+    color:#2563eb;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+/* Notification Cards */
+
+.notification{
+    background:#f8fafc;
+    border-left:5px solid #2563eb;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+
+.notification:hover{
+    transform:translateX(5px);
+}
+
+.notification h2{
+    color:#2563eb;
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+.notification p{
+    color:#555;
+    line-height:1.7;
+}
+
+.time{
+    margin-top:10px;
+    color:#888;
+    font-size:14px;
+}
+
+/* Action Buttons */
+
+.actions{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.actions button{
+    padding:14px 25px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.actions button:hover{
+    background:#1d4ed8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <div class="logo">Zentra</div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="calendar.html">Calendar</a>
+
+        <a href="tasks.html">Tasks</a>
+
+        <a href="notifications.html">Notifications</a>
+
+        <a href="analytics.html">Analytics</a>
+
+        <a href="settings.html">Settings</a>
+
+    </nav>
+
+</header>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <div class="notification-box">
+
+        <h1>Notifications</h1>
+
+        <div id="notificationList"></div>
+
+        <!-- Action Buttons -->
+
+        <div class="actions">
+
+            <button onclick="clearNotifications()">
+
+                Clear Notifications
+
+            </button>
+
+            <button onclick="window.location.href='tasks.html'">
+
+                Back To Tasks
+
+            </button>
+
+            <button onclick="window.location.href='analytics.html'">
+
+                Go To Analytics
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+async function loadNotifications() {
+    const box = document.getElementById("notificationList");
+    try {
+        const data = await api("/notifications");
+        box.innerHTML = "";
+        if (!data.notifications.length) {
+            box.innerHTML = '<div class="notification"><h2>All caught up</h2><p>You have no notifications.</p></div>';
+            return;
+        }
+        data.notifications.forEach(function (n) {
+            const div = document.createElement("div");
+            div.className = "notification";
+            const h = document.createElement("h2");
+            h.textContent = n.title;
+            const p = document.createElement("p");
+            p.textContent = n.message;
+            const t = document.createElement("div");
+            t.className = "time";
+            t.textContent = n.time;
+            div.appendChild(h);
+            div.appendChild(p);
+            div.appendChild(t);
+            box.appendChild(div);
+        });
+    } catch (err) {
+        box.innerHTML = '<div class="notification"><h2>Backend unavailable</h2><p>' + err.message + '</p></div>';
+    }
+}
+
+/* Clear Notifications */
+
+async function clearNotifications() {
+    try {
+        await api("/notifications", { method: "DELETE" });
+        await loadNotifications();
+        alert("All Notifications Cleared");
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+loadNotifications();
+console.log("Notifications Page Loaded");
+</script>
+
+</body>
+</html>

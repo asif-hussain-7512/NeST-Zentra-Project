@@ -1,0 +1,14 @@
+{
+  "name": "zentra-backend",
+  "version": "1.0.0",
+  "description": "REST API for the Zentra smart scheduler (zero runtime dependencies)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

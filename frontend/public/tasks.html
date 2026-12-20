@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentra Tasks</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#333;
+}
+
+/* Header */
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+/* Navigation */
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+}
+
+/* Task Box */
+
+.task-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.task-box h1{
+    color:#2563eb;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+/* Input Section */
+
+.input-section{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.input-section input{
+    flex:1;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.input-section button{
+    padding:14px 25px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.input-section button:hover{
+    background:#1d4ed8;
+}
+
+/* Task List */
+
+.task-list{
+    margin-top:20px;
+}
+
+.task{
+    background:#f8fafc;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-left:5px solid #2563eb;
+}
+
+.task span{
+    font-size:17px;
+}
+
+/* Buttons */
+
+.task-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.complete-btn{
+    background:#22c55e;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.task-buttons button{
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.task-buttons button:hover{
+    opacity:0.8;
+}
+
+/* Stats */
+
+.stats{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat-card{
+    background:#2563eb;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.stat-card h2{
+    margin-bottom:10px;
+}
+
+/* Navigation Buttons */
+
+.nav-buttons{
+    margin-top:35px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.nav-buttons button{
+    padding:14px 25px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav-buttons button:hover{
+    background:#1d4ed8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .task{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <div class="logo">Zentra</div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="calendar.html">Calendar</a>
+
+        <a href="tasks.html">Tasks</a>
+
+        <a href="notifications.html">Notifications</a>
+
+        <a href="analytics.html">Analytics</a>
+
+        <a href="settings.html">Settings</a>
+
+    </nav>
+
+</header>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <div class="task-box">
+
+        <h1>Task Manager</h1>
+
+        <!-- Input Section -->
+
+        <div class="input-section">
+
+            <input 
+                type="text" 
+                id="taskInput" 
+                placeholder="Enter your task"
+            >
+
+            <button onclick="addTask()">
+
+                Add Task
+
+            </button>
+
+        </div>
+
+        <!-- Task List -->
+
+        <div class="task-list" id="taskList"></div>
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h2 id="totalTasks">0</h2>
+
+                <p>Total Tasks</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2 id="completedTasks">0</h2>
+
+                <p>Completed Tasks</p>
+
+            </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="nav-buttons">
+
+            <button onclick="window.location.href='calendar.html'">
+
+                Back To Calendar
+
+            </button>
+
+            <button onclick="window.location.href='notifications.html'">
+
+                Go To Notifications
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+async function loadTasks() {
+    try {
+        const data = await api("/tasks");
+        const list = document.getElementById("taskList");
+        list.innerHTML = "";
+        data.tasks.forEach(function (t) { list.appendChild(buildTask(t)); });
+        setText("totalTasks", data.total);
+        setText("completedTasks", data.completed);
+    } catch (err) {
+        alert("Could not load tasks: " + err.message);
+    }
+}
+
+function buildTask(t) {
+    const div = document.createElement("div");
+    div.className = "task";
+    if (t.completed) {
+        div.style.textDecoration = "line-through";
+        div.style.opacity = "0.6";
+    }
+    const span = document.createElement("span");
+    span.textContent = t.title;
+
+    const buttons = document.createElement("div");
+    buttons.className = "task-buttons";
+
+    const done = document.createElement("button");
+    done.className = "complete-btn";
+    done.textContent = "Complete";
+    done.disabled = t.completed;
+    done.onclick = function () { completeTask(t.id); };
+
+    const del = document.createElement("button");
+    del.className = "delete-btn";
+    del.textContent = "Delete";
+    del.onclick = function () { deleteTask(t.id); };
+
+    buttons.appendChild(done);
+    buttons.appendChild(del);
+    div.appendChild(span);
+    div.appendChild(buttons);
+    return div;
+}
+
+async function addTask() {
+    const input = document.getElementById("taskInput");
+    if (input.value.trim() === "") {
+        alert("Please enter a task");
+        return;
+    }
+    try {
+        await api("/tasks", { method: "POST", body: JSON.stringify({ title: input.value }) });
+        input.value = "";
+        loadTasks();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function completeTask(id) {
+    try {
+        await api("/tasks/" + id, { method: "PATCH", body: JSON.stringify({ completed: true }) });
+        loadTasks();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function deleteTask(id) {
+    try {
+        await api("/tasks/" + id, { method: "DELETE" });
+        loadTasks();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+document.getElementById("taskInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") addTask();
+});
+
+loadTasks();
+console.log("Tasks Page Loaded");
+</script>
+
+</body>
+</html>

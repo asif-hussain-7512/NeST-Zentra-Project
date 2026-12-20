@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentra Analytics</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#333;
+}
+
+/* Header */
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+/* Navigation */
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* Analytics Box */
+
+.analytics-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.analytics-box h1{
+    color:#2563eb;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:#f8fafc;
+    padding:25px;
+    border-radius:15px;
+    border-left:5px solid #2563eb;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    color:#2563eb;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* Progress Bars */
+
+.progress-section{
+    margin-top:30px;
+}
+
+.progress-box{
+    margin-bottom:25px;
+}
+
+.progress-box h3{
+    margin-bottom:10px;
+    color:#2563eb;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    background:#2563eb;
+    text-align:center;
+    color:white;
+    line-height:20px;
+    font-size:13px;
+}
+
+/* Charts */
+
+.chart-section{
+    margin-top:40px;
+}
+
+.chart-section h2{
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+.chart{
+    display:flex;
+    align-items:flex-end;
+    gap:20px;
+    height:250px;
+    background:#f8fafc;
+    padding:20px;
+    border-radius:15px;
+}
+
+.bar{
+    width:60px;
+    background:#2563eb;
+    text-align:center;
+    color:white;
+    border-radius:10px 10px 0 0;
+    transition:0.3s;
+}
+
+.bar:hover{
+    background:#1d4ed8;
+}
+
+/* Navigation Buttons */
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.buttons button{
+    padding:14px 28px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.buttons button:hover{
+    background:#1d4ed8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .chart{
+        gap:10px;
+    }
+
+    .bar{
+        width:40px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <div class="logo">Zentra</div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="calendar.html">Calendar</a>
+
+        <a href="tasks.html">Tasks</a>
+
+        <a href="notifications.html">Notifications</a>
+
+        <a href="analytics.html">Analytics</a>
+
+        <a href="settings.html">Settings</a>
+
+    </nav>
+
+</header>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <div class="analytics-box">
+
+        <h1>Analytics Dashboard</h1>
+
+        <!-- Cards -->
+
+        <div class="cards" id="analyticsCards"></div>
+
+        <!-- Progress Bars -->
+
+        <div class="progress-section" id="progressSection"></div>
+
+        <!-- Charts -->
+
+        <div class="chart-section">
+
+            <h2>Weekly Performance</h2>
+
+            <div class="chart" id="weeklyChart"></div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="buttons">
+
+            <button onclick="window.location.href='notifications.html'">
+
+                Back To Notifications
+
+            </button>
+
+            <button onclick="window.location.href='settings.html'">
+
+                Go To Settings
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+function addCard(parent, title, text) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h2");
+    h.textContent = title;
+    const p = document.createElement("p");
+    p.textContent = text;
+    card.appendChild(h);
+    card.appendChild(p);
+    parent.appendChild(card);
+}
+
+function addProgress(parent, title, percent) {
+    const box = document.createElement("div");
+    box.className = "progress-box";
+    const h = document.createElement("h3");
+    h.textContent = title;
+    const track = document.createElement("div");
+    track.className = "progress";
+    const bar = document.createElement("div");
+    bar.className = "progress-bar";
+    bar.style.width = percent + "%";
+    bar.textContent = percent + "%";
+    track.appendChild(bar);
+    box.appendChild(h);
+    box.appendChild(track);
+    parent.appendChild(box);
+}
+
+async function loadAnalytics() {
+    try {
+        const a = await api("/analytics");
+
+        const cards = document.getElementById("analyticsCards");
+        addCard(cards, "Total Tasks", "You completed " + a.tasksCompleted + " of " + a.totalTasks + " tasks successfully.");
+        addCard(cards, "Meetings Attended", a.meetingsAttended + " meetings attended with " + a.meetingEfficiency + "% productivity efficiency.");
+        addCard(cards, "Focus Hours", "Total productive focus hours reached " + a.focusHours + " hours.");
+
+        const progress = document.getElementById("progressSection");
+        addProgress(progress, "Task Completion", a.taskCompletion);
+        addProgress(progress, "Meeting Attendance", a.meetingAttendance);
+        addProgress(progress, "Weekly Productivity", a.weeklyProductivity);
+
+        const chart = document.getElementById("weeklyChart");
+        a.weeklyPerformance.forEach(function (d) {
+            const bar = document.createElement("div");
+            bar.className = "bar";
+            bar.style.height = (d.score * 2.2) + "px";
+            bar.textContent = d.day;
+            chart.appendChild(bar);
+        });
+    } catch (err) {
+        setText("analyticsCards", "Backend unavailable: " + err.message);
+    }
+}
+
+loadAnalytics();
+console.log("Analytics Page Loaded Successfully");
+</script>
+
+</body>
+</html>
