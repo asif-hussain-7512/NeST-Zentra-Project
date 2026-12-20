@@ -1,301 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zentra - Smart Scheduler</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zentra - Smart Scheduler</title>
 
-<style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
+        body {
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
 
-body{
-    background:#0f172a;
-    color:white;
-    overflow-x:hidden;
-}
+        /* Header */
 
-/* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
 
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 8%;
-    background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(10px);
-    position:sticky;
-    top:0;
-    z-index:1000;
-}
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
 
-.logo{
-    font-size:32px;
-    font-weight:bold;
-    color:#38bdf8;
-}
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
 
-nav a{
-    text-decoration:none;
-    color:white;
-    margin-left:25px;
-    font-size:16px;
-    transition:0.3s;
-}
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-nav a:hover{
-    color:#38bdf8;
-}
+        /* Hero Section */
 
-/* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
 
-.hero{
-    min-height:90vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    text-align:center;
-    padding:20px;
-}
+        .hero h1 {
+            font-size: 75px;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease;
+        }
 
-.hero h1{
-    font-size:75px;
-    margin-bottom:20px;
-    animation:fadeIn 1s ease;
-}
+        .hero span {
+            color: #38bdf8;
+        }
 
-.hero span{
-    color:#38bdf8;
-}
+        .hero p {
+            max-width: 750px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            font-size: 18px;
+            animation: fadeIn 1.5s ease;
+        }
 
-.hero p{
-    max-width:750px;
-    line-height:1.8;
-    color:#cbd5e1;
-    margin-bottom:35px;
-    font-size:18px;
-    animation:fadeIn 1.5s ease;
-}
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 40px;
+            background: #38bdf8;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
 
-.btn{
-    padding:16px 40px;
-    border:none;
-    border-radius:40px;
-    background:#38bdf8;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-    transition:0.3s;
-    box-shadow:0 10px 20px rgba(56,189,248,0.3);
-}
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #0ea5e9;
+        }
 
-.btn:hover{
-    transform:translateY(-5px) scale(1.05);
-    background:#0ea5e9;
-}
+        /* Features */
 
-/* Features */
+        .features {
+            padding: 70px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
 
-.features{
-    padding:70px 8%;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-}
+        .card {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 25px;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
 
-.card{
-    background:#1e293b;
-    padding:35px;
-    border-radius:25px;
-    transition:0.4s;
-    box-shadow:0 10px 20px rgba(0,0,0,0.2);
-}
+        .card:hover {
+            transform: translateY(-10px);
+            background: #334155;
+        }
 
-.card:hover{
-    transform:translateY(-10px);
-    background:#334155;
-}
+        .card h2 {
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
 
-.card h2{
-    margin-bottom:15px;
-    color:#38bdf8;
-}
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
 
-.card p{
-    color:#cbd5e1;
-    line-height:1.7;
-}
+        /* About Section */
 
-/* About Section */
+        .about {
+            padding: 70px 8%;
+            text-align: center;
+        }
 
-.about{
-    padding:70px 8%;
-    text-align:center;
-}
+        .about h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
 
-.about h2{
-    font-size:40px;
-    margin-bottom:20px;
-    color:#38bdf8;
-}
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.9;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
 
-.about p{
-    max-width:800px;
-    margin:auto;
-    line-height:1.9;
-    color:#cbd5e1;
-    font-size:17px;
-}
+        /* Footer */
 
-/* Footer */
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: #94a3b8;
+        }
 
-footer{
-    background:#020617;
-    text-align:center;
-    padding:25px;
-    margin-top:50px;
-    color:#94a3b8;
-}
+        /* Animation */
 
-/* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
+        /* Responsive */
 
-/* Responsive */
+        @media(max-width:768px) {
 
-@media(max-width:768px){
+            .hero h1 {
+                font-size: 50px;
+            }
 
-    .hero h1{
-        font-size:50px;
-    }
+            nav {
+                display: none;
+            }
 
-    nav{
-        display:none;
-    }
-
-}
-
-</style>
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Header -->
+    <!-- Header -->
 
-<header>
+    <header>
 
-    <div class="logo">Zentra</div>
+        <div class="logo">Zentra</div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="auth.html">Login</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-    </nav>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="auth.html">Login</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
 
-</header>
+    </header>
 
-<!-- Hero Section -->
+    <!-- Hero Section -->
 
-<section class="hero">
+    <section class="hero">
 
-    <h1>Manage Time with <span>Zentra</span></h1>
-
-    <p>
-        Zentra is a modern smart scheduler platform designed to help users organize tasks,
-        manage events, track productivity, and improve daily efficiency with a beautiful
-        and responsive experience.
-    </p>
-
-    <a href="auth.html">
-        <button class="btn">Get Started</button>
-    </a>
-
-</section>
-
-<!-- Features -->
-
-<section class="features" id="features">
-
-    <div class="card">
-        <h2>Smart Scheduling</h2>
+        <h1>Plan Smarter with <span>Zentra</span></h1>
 
         <p>
-            Create schedules, events and reminders easily with intelligent management tools.
+            Zentra is a modern smart scheduler platform designed to help users organize tasks,
+            manage events, track productivity, and improve daily efficiency with a beautiful
+            and responsive experience.
         </p>
-    </div>
 
-    <div class="card">
-        <h2>Task Management</h2>
+        <a href="auth.html">
+            <button class="btn">Get Started</button>
+        </a>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="features" id="features">
+
+        <div class="card">
+            <h2>Smart Scheduling</h2>
+
+            <p>
+                Create schedules, events and reminders easily with intelligent management tools.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Task Management</h2>
+
+            <p>
+                Organize tasks based on priorities and improve productivity effectively.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Analytics Dashboard</h2>
+
+            <p>
+                Track performance and visualize productivity through insightful analytics.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <h2>About Zentra</h2>
 
         <p>
-            Organize tasks based on priorities and improve productivity effectively.
+            Zentra combines scheduling, task tracking, analytics and reminders into a single
+            platform. It is designed with a modern UI and responsive architecture to provide
+            seamless productivity management across devices.
         </p>
-    </div>
 
-    <div class="card">
-        <h2>Analytics Dashboard</h2>
+    </section>
 
-        <p>
-            Track performance and visualize productivity through insightful analytics.
-        </p>
-    </div>
+    <!-- Footer -->
 
-</section>
+    <footer>
 
-<!-- About -->
+        <p>© 2026 Zentra Scheduler | Designed with HTML, CSS & JavaScript</p>
+        <p style="margin-top:8px;font-size:14px;">Backend status: <span id="apiStatus">checking...</span></p>
 
-<section class="about" id="about">
+    </footer>
 
-    <h2>About Zentra</h2>
+    <script src="js/api.js"></script>
+    <script>
+        console.log("Welcome to Zentra");
 
-    <p>
-        Zentra combines scheduling, task tracking, analytics and reminders into a single
-        platform. It is designed with a modern UI and responsive architecture to provide
-        seamless productivity management across devices.
-    </p>
-
-</section>
-
-<!-- Footer -->
-
-<footer>
-
-    <p>© 2026 Zentra Scheduler | Designed with HTML, CSS & JavaScript</p>
-    <p style="margin-top:8px;font-size:14px;">Backend status: <span id="apiStatus">checking...</span></p>
-
-</footer>
-
-<script src="js/api.js"></script>
-<script>
-console.log("Welcome to Zentra");
-
-api("/health")
-    .then(function (h) {
-        setText("apiStatus", "online (" + h.service + ")");
-        document.getElementById("apiStatus").style.color = "#22c55e";
-    })
-    .catch(function () {
-        setText("apiStatus", "offline");
-        document.getElementById("apiStatus").style.color = "#ef4444";
-    });
-</script>
+        api("/health")
+            .then(function (h) {
+                setText("apiStatus", "online (" + h.service + ")");
+                document.getElementById("apiStatus").style.color = "#22c55e";
+            })
+            .catch(function () {
+                setText("apiStatus", "offline");
+                document.getElementById("apiStatus").style.color = "#ef4444";
+            });
+    </script>
 
 </body>
+
 </html>
